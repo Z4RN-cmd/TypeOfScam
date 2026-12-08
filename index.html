@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeofScam</title>
+
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            font-family: 'Gill Sans MT', sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            color: white;
+            background-color: #000000;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            background-color: navy;
+            justify-content: space-between;
+            padding: 20px 7%;
+            border-bottom: 1px solid #333;
+        }
+
+        h1 {
+            color: white;
+        }
+
+        h2 {
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 5px;
+            color: white;
+            margin-top: 40px;
+        }
+
+        .text {
+            font-weight: bold;
+            color: red;
+            text-align: center;
+            letter-spacing: 5px;
+            font-size: 50px;
+            margin-top: 20px;
+        }
+
+        p {
+            text-align: center;
+        }
+
+        .intro {
+            margin-top: 25px;
+        }
+
+        /* H3 FIX */
+        .medmargin {
+            position: relative;
+            left: -500px;
+            text-align: center;
+            font-size: 35px;
+            margin-top: 10px;
+            color: white;
+        }
+        .getstarted button {
+            margin-top: 5%;
+            margin-left: 42%;
+            width: 200px;
+            height: 50px;
+            background-color: purple;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .getstarted button:hover {
+            background-color: #a020f0;
+            transform: scale(1.05);
+        }
+        .stats {
+            text-align: center;
+            margin-top: 10px;
+            position: relative;
+            left: -500px;
+        }
+
+        .counter {
+            font-size: 60px;
+            font-weight: bold;
+            color: white;
+            
+        }
+
+        /* ANIMATION TEXT */
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .delay1 {
+            animation-delay: 0.3s;
+        }
+
+        .delay2 {
+            animation-delay: 0.8s;
+        }
+
+        .delay3 {
+            animation-delay: 1.3s;
+        }
+
+        .delay4 {
+            animation-delay: 1.8s;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar reveal">
+        <h1>TypeofScam</h1>
+    </div>
+
+    <h2 class="reveal delay1">
+        When the digital era is rising.
+    </h2>
+
+    <div class="text reveal delay2">
+        <p>The scam rises with it.</p>
+    </div>
+
+    <p class="intro reveal delay3">
+        Thats why we will help you
+    </p>
+    <div class="getstarted">
+        <button onclick="window.open('https://github.com/', '_blank')">
+            Get Started
+        </button>
+    </div>
+    <h3 class="medmargin reveal delay4">
+        Around
+    </h3>
+
+    <div class="stats reveal delay4">
+        <h1 class="counter" data-target="3.6">0</h1>
+        <p>Million Users</p>
+    </div>
+        
+    <div class="stats reveal delay4">
+    <div text-align: left;>
+        <p>Get scammed daily.</p>
+    </div>
+
+    <script>
+        const counters = document.querySelectorAll(".counter");
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    const counter = entry.target;
+                    const target = parseFloat(counter.dataset.target);
+                    const duration = 2000;
+
+                    let startTime = null;
+
+                    function update(timestamp) {
+                        if (!startTime) startTime = timestamp;
+
+                        const progress = Math.min(
+                            (timestamp - startTime) / duration, 1
+                        );
+
+                        const current = target * progress;
+
+                        counter.textContent = current.toFixed(1);
+
+                        if (progress < 1) {
+                            requestAnimationFrame(update);
+                        } else {
+                            counter.textContent = target.toFixed(1);
+                        }
+                    }
+
+                    requestAnimationFrame(update);
+
+                    observer.unobserve(counter);
+                }
+            });
+
+        }, {
+            threshold: 0.5
+        });
+
+        counters.forEach(counter => {
+            observer.observe(counter);
+        });
+    </script>
+
+</body>
+</html>
