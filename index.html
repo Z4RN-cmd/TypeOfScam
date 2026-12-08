@@ -4,102 +4,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>TypeofScam</title>
 
     <style>
         * {
             padding: 0;
             margin: 0;
-            font-family: 'Gill Sans MT', sans-serif;
             box-sizing: border-box;
+            font-family: 'Gill Sans MT', sans-serif;
         }
 
         body {
             color: white;
-            background-color: #000000;
+            background-color: #000;
+            min-height: 100vh;
         }
 
+        /* NAVBAR */
         .navbar {
             display: flex;
             align-items: center;
-            background-color: navy;
             justify-content: space-between;
+            background-color: navy;
             padding: 20px 7%;
             border-bottom: 1px solid #333;
         }
 
-        h1 {
+        .navbar h1 {
             color: white;
+            font-size: clamp(25px, 3vw, 40px);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 40px 20px 0;
         }
 
         h2 {
             font-weight: bold;
-            text-align: center;
             letter-spacing: 5px;
             color: white;
-            margin-top: 40px;
+            font-size: clamp(18px, 2.5vw, 30px);
         }
 
         .text {
             font-weight: bold;
             color: red;
-            text-align: center;
             letter-spacing: 5px;
-            font-size: 50px;
+            font-size: clamp(30px, 5vw, 60px);
             margin-top: 20px;
-        }
-
-        p {
-            text-align: center;
         }
 
         .intro {
             margin-top: 25px;
+            font-size: 20px;
         }
 
-        /* H3 FIX */
-        .medmargin {
-            position: relative;
-            left: -500px;
-            text-align: center;
-            font-size: 35px;
-            margin-top: 10px;
-            color: white;
+        /* GET STARTED BUTTON */
+        .getstarted {
+            display: flex;
+            justify-content: center;
+            margin-top: 90px;
         }
+
         .getstarted button {
-            margin-top: 5%;
-            margin-left: 42%;
-            width: 200px;
-            height: 50px;
+            width: 230px;
+            height: 60px;
             background-color: purple;
             color: white;
             border: none;
-            border-radius: 10px;
-            font-size: 18px;
+            border-radius: 12px;
+            font-size: 20px;
             font-weight: bold;
             cursor: pointer;
-            transition: 0.3s;
+            transition: 0.3s ease;
         }
 
         .getstarted button:hover {
             background-color: #a020f0;
             transform: scale(1.05);
         }
+
+        /* STATISTICS SECTION */
+        .stats-section {
+            width: 90%;
+            max-width: 1200px;
+            margin: 10px auto 0;
+            text-align: left;
+        }
+
+        .medmargin {
+            font-size: clamp(28px, 3vw, 40px);
+            color: white;
+            margin-bottom: 10px;
+        }
+
         .stats {
-            text-align: center;
-            margin-top: 10px;
-            position: relative;
-            left: -500px;
+            margin-left: 20px;
         }
 
         .counter {
-            font-size: 60px;
+            font-size: clamp(50px, 6vw, 70px);
             font-weight: bold;
             color: white;
-            
         }
 
-        /* ANIMATION TEXT */
+        .stats p {
+            font-size: 20px;
+            margin-top: 0;
+        }
+
+        .daily {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+
+        /* ANIMATION */
         .reveal {
             opacity: 0;
             transform: translateY(25px);
@@ -134,64 +156,146 @@
             }
         }
 
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .hero {
+                padding-top: 35px;
+            }
+
+            h2 {
+                letter-spacing: 3px;
+            }
+
+            .text {
+                letter-spacing: 2px;
+            }
+
+            .getstarted {
+                margin-top: 65px;
+            }
+
+            .stats-section {
+                margin-top: 40px;
+                width: 90%;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .navbar h1 {
+                font-size: 26px;
+            }
+
+            h2 {
+                letter-spacing: 2px;
+            }
+
+            .text {
+                letter-spacing: 1px;
+            }
+
+            .intro {
+                font-size: 16px;
+            }
+
+            .getstarted button {
+                width: 190px;
+                height: 52px;
+                font-size: 18px;
+            }
+
+            .stats-section {
+                margin-top: 45px;
+            }
+        }
+
     </style>
 </head>
 
 <body>
 
+    <!-- NAVBAR -->
     <div class="navbar reveal">
         <h1>TypeofScam</h1>
     </div>
 
-    <h2 class="reveal delay1">
-        When the digital era is rising.
-    </h2>
+    <!-- HERO -->
+    <section class="hero">
 
-    <div class="text reveal delay2">
-        <p>The scam rises with it.</p>
-    </div>
+        <h2 class="reveal delay1">
+            When the digital era is rising.
+        </h2>
 
-    <p class="intro reveal delay3">
-        Thats why we will help you
-    </p>
-    <div class="getstarted">
-        <button onclick="window.open('https://github.com/', '_blank')">
-            Get Started
-        </button>
-    </div>
-    <h3 class="medmargin reveal delay4">
-        Around
-    </h3>
+        <div class="text reveal delay2">
+            <p>The scam rises with it.</p>
+        </div>
 
-    <div class="stats reveal delay4">
-        <h1 class="counter" data-target="3.6">0</h1>
-        <p>Million Users</p>
-    </div>
-        
-    <div class="stats reveal delay4">
-    <div text-align: left;>
-        <p>Get scammed daily.</p>
-    </div>
+        <p class="intro reveal delay3">
+            That's why we will help you.
+        </p>
 
+        <div class="getstarted reveal delay4">
+            <button onclick="window.open('https://github.com/', '_blank')">
+                Get Started
+            </button>
+        </div>
+
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="stats-section">
+
+        <h3 class="medmargin reveal delay4">
+            Around
+        </h3>
+
+        <div class="stats reveal delay1">
+
+            <h1 class="counter" data-target="3.6">
+                0
+            </h1>
+
+            <p>Million Users</p>
+
+        </div>
+
+        <p class="daily reveal delay2">
+            Get scammed daily.
+        </p>
+
+    </section>
+
+    <!-- COUNTER SCRIPT -->
     <script>
+
         const counters = document.querySelectorAll(".counter");
 
         const observer = new IntersectionObserver((entries) => {
+
             entries.forEach(entry => {
 
                 if (entry.isIntersecting) {
 
                     const counter = entry.target;
                     const target = parseFloat(counter.dataset.target);
-                    const duration = 2000;
 
+                    const duration = 2000;
                     let startTime = null;
 
                     function update(timestamp) {
-                        if (!startTime) startTime = timestamp;
+
+                        if (!startTime) {
+                            startTime = timestamp;
+                        }
 
                         const progress = Math.min(
-                            (timestamp - startTime) / duration, 1
+                            (timestamp - startTime) / duration,
+                            1
                         );
 
                         const current = target * progress;
@@ -203,12 +307,15 @@
                         } else {
                             counter.textContent = target.toFixed(1);
                         }
+
                     }
 
                     requestAnimationFrame(update);
 
                     observer.unobserve(counter);
+
                 }
+
             });
 
         }, {
@@ -218,6 +325,7 @@
         counters.forEach(counter => {
             observer.observe(counter);
         });
+
     </script>
 
 </body>
