@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TypeofScam</title>
+
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Gill Sans MT', sans-serif;
+        }
+
+        body {
+            color: white;
+            background-color: #000;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: navy;
+            padding: 20px 7%;
+            border-bottom: 1px solid #333;
+        }
+
+        .navbar h1 {
+            color: white;
+            font-size: clamp(25px, 3vw, 40px);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 40px 20px 0;
+        }
+
+        h2 {
+            font-weight: bold;
+            letter-spacing: 5px;
+            color: white;
+            font-size: clamp(18px, 2.5vw, 30px);
+        }
+
+        .text {
+            font-weight: bold;
+            color: red;
+            letter-spacing: 5px;
+            font-size: clamp(30px, 5vw, 60px);
+            margin-top: 20px;
+        }
+
+        .intro {
+            margin-top: 25px;
+            font-size: 20px;
+        }
+
+        /* GET STARTED BUTTON */
+        .getstarted {
+            display: flex;
+            justify-content: center;
+            margin-top: 90px;
+        }
+
+        .getstarted button {
+            width: 230px;
+            height: 60px;
+            background-color: purple;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .getstarted button:hover {
+            background-color: #a020f0;
+            transform: scale(1.05);
+        }
+
+        /* STATISTICS SECTION */
+        .stats-section {
+            width: 90%;
+            max-width: 1200px;
+            margin: 80px auto 60px;
+            text-align: center;
+        }
+
+        .stat-lead {
+            font-size: clamp(22px, 2.5vw, 32px);
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #ccc;
+        }
+
+        .stat-line {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0 16px;
+            margin-top: 8px;
+        }
+
+        .counter {
+            font-size: clamp(56px, 8vw, 96px);
+            font-weight: bold;
+            color: red;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-unit {
+            font-size: clamp(26px, 3.5vw, 44px);
+            font-weight: bold;
+            color: white;
+        }
+
+        .daily {
+            font-size: clamp(20px, 2.2vw, 28px);
+            margin-top: 12px;
+        }
+
+        .source {
+            font-size: 13px;
+            color: #888;
+            margin-top: 18px;
+        }
+
+        /* ANIMATION */
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .delay1 {
+            animation-delay: 0.3s;
+        }
+
+        .delay2 {
+            animation-delay: 0.8s;
+        }
+
+        .delay3 {
+            animation-delay: 1.3s;
+        }
+
+        .delay4 {
+            animation-delay: 1.8s;
+        }
+
+        .delay5 {
+            animation-delay: 2.3s;
+        }
+
+        .delay6 {
+            animation-delay: 2.8s;
+        }
+
+        .delay7 {
+            animation-delay: 3.3s;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .hero {
+                padding-top: 35px;
+            }
+
+            h2 {
+                letter-spacing: 3px;
+            }
+
+            .text {
+                letter-spacing: 2px;
+            }
+
+            .getstarted {
+                margin-top: 65px;
+            }
+
+            .stats-section {
+                margin-top: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .navbar h1 {
+                font-size: 26px;
+            }
+
+            h2 {
+                letter-spacing: 2px;
+            }
+
+            .text {
+                letter-spacing: 1px;
+            }
+
+            .intro {
+                font-size: 16px;
+            }
+
+            .getstarted button {
+                width: 190px;
+                height: 52px;
+                font-size: 18px;
+            }
+
+            .stats-section {
+                margin-top: 50px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar reveal">
+        <h1>TypeofScam</h1>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <h2 class="reveal delay1">
+            When the digital era is rising.
+        </h2>
+
+        <div class="text reveal delay2">
+            <p>The scam rises with it.</p>
+        </div>
+
+        <p class="intro reveal delay3">
+            That's why we will help you.
+        </p>
+
+        <div class="getstarted reveal delay4">
+            <button onclick="window.open('level1/index.html', '_blank')">
+                Get Started
+            </button>
+        </div>
+
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="stats-section" aria-label="Around 3.6 million people get scammed every day">
+
+        <p class="stat-lead reveal delay5">Around</p>
+
+        <div class="stat-line reveal delay6">
+            <span class="counter" data-target="3.6">0.0</span>
+            <span class="stat-unit">million people</span>
+        </div>
+
+        <p class="daily reveal delay7">get scammed every day.</p>
+
+        <p class="source reveal delay7">
+            Estimate based on the Global Anti-Scam Alliance's Global State of Scams Report 2025.
+        </p>
+
+    </section>
+
+    <!-- COUNTER SCRIPT -->
+    <script>
+
+        const counters = document.querySelectorAll(".counter");
+
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function countUp(counter) {
+
+            const target = parseFloat(counter.dataset.target);
+
+            if (reduceMotion) {
+                counter.textContent = target.toFixed(1);
+                return;
+            }
+
+            const duration = 2000;
+            let startTime = null;
+
+            function update(timestamp) {
+
+                if (!startTime) {
+                    startTime = timestamp;
+                }
+
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+
+                // ease-out so the number slows down as it lands
+                const eased = 1 - Math.pow(1 - progress, 3);
+
+                counter.textContent = (target * eased).toFixed(1);
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    counter.textContent = target.toFixed(1);
+                }
+
+            }
+
+            requestAnimationFrame(update);
+
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (!entry.isIntersecting) return;
+
+                const counter = entry.target;
+                observer.unobserve(counter);
+
+                // wait until the line has faded in before counting,
+                // otherwise the count finishes while it's still invisible
+                const wrapper = counter.closest(".reveal");
+                const fade = wrapper && wrapper.getAnimations
+                    ? wrapper.getAnimations()[0]
+                    : null;
+
+                if (fade) {
+                    fade.finished.then(() => countUp(counter));
+                } else {
+                    countUp(counter);
+                }
+
+            });
+
+        }, {
+            threshold: 0.5
+        });
+
+        counters.forEach(counter => {
+            observer.observe(counter);
+        });
+
+    </script>
+
+</body>
+</html>

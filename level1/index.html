@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 1 - Email Spam</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Gill Sans MT', sans-serif;
+        }
+
+        body {
+            color: white;
+            background: black;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        /* LEVEL HEADER */
+        .level-header {
+            text-align: center;
+            padding: 30px 20px 10px;
+        }
+
+        .level-header h1 {
+            font-size: clamp(28px, 4vw, 44px);
+        }
+
+        .level-header p {
+            margin-top: 8px;
+            font-size: 18px;
+            color: #ccc;
+        }
+
+        .progress {
+            text-align: center;
+            margin: 14px 0 18px;
+            font-size: 16px;
+            letter-spacing: 1px;
+            color: #ccc;
+        }
+
+        .progress strong {
+            color: #ff4d4d;
+            font-size: 22px;
+        }
+
+        /* INBOX BOX (centered) */
+        .inbox {
+            width: 94%;
+            max-width: 980px;
+            height: clamp(460px, 72vh, 660px);
+            margin: 0 auto;
+            background: #ffffff;
+            color: #202124;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 40px rgba(160, 32, 240, 0.3);
+        }
+
+        .mail-top {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 10px 16px;
+            background: #f6f8fc;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #5f6368;
+            white-space: nowrap;
+        }
+
+        .brand svg {
+            width: 28px;
+            height: 28px;
+            fill: purple;
+        }
+
+        .search {
+            flex: 1;
+            background: #eaf1fb;
+            border-radius: 24px;
+            padding: 10px 18px;
+            color: #5f6368;
+            font-size: 15px;
+        }
+
+        .account {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+            font-size: 13px;
+            color: #5f6368;
+            min-width: 0;
+        }
+
+        .account span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: purple;
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .mail-body {
+            flex: 1;
+            display: flex;
+            min-height: 0;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 200px;
+            padding: 12px 8px;
+            border-right: 1px solid #eee;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        .compose {
+            width: 100%;
+            padding: 14px 18px;
+            border: none;
+            border-radius: 16px;
+            background: #e9d5ff;
+            color: #3b0764;
+            font-weight: bold;
+            font-size: 15px;
+            text-align: left;
+            cursor: not-allowed;
+            margin-bottom: 12px;
+        }
+
+        .folder {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 14px;
+            border-radius: 0 16px 16px 0;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .folder.active {
+            background: #f3e8ff;
+            font-weight: bold;
+            color: #3b0764;
+        }
+
+        /* MAIN AREA */
+        .main {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .view {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .view.active {
+            display: flex;
+        }
+
+        .list-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 16px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+            color: #5f6368;
+        }
+
+        .rows {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            padding: 11px 16px;
+            border: none;
+            border-bottom: 1px solid #eee;
+            background: #fff;
+            text-align: left;
+            cursor: pointer;
+            font-size: 14px;
+            color: #202124;
+        }
+
+        .row:hover,
+        .row:focus-visible {
+            background: #f5f5f5;
+            box-shadow: inset 3px 0 0 purple;
+            outline: none;
+        }
+
+        .row.unread {
+            font-weight: bold;
+            background: #fafaff;
+        }
+
+        .row .from {
+            width: 170px;
+            flex-shrink: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .row .subj {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .row .subj .snip {
+            font-weight: normal;
+            color: #5f6368;
+        }
+
+        .row .time {
+            font-size: 12px;
+            color: #5f6368;
+            flex-shrink: 0;
+        }
+
+        .tag-reported {
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-right: 6px;
+            font-weight: bold;
+        }
+
+        .empty {
+            padding: 40px 20px;
+            text-align: center;
+            color: #5f6368;
+        }
+
+        /* OPENED EMAIL */
+        .detail-toolbar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px 16px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tool-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border: 1px solid #dadce0;
+            background: #fff;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #3c4043;
+            transition: 0.2s ease;
+        }
+
+        .tool-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .tool-btn:hover {
+            background: #f1f3f4;
+        }
+
+        .tool-btn:disabled {
+            opacity: 0.55;
+            cursor: default;
+        }
+
+        .tool-btn.report {
+            color: #b45309;
+            border-color: #fcd34d;
+        }
+
+        .tool-btn.delete {
+            color: #b91c1c;
+            border-color: #fca5a5;
+        }
+
+        .detail-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px 24px;
+        }
+
+        .detail-subject {
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+
+        .sender-line {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .sender-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .sender-name {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .sender-addr {
+            font-size: 12px;
+            color: #5f6368;
+            overflow-wrap: anywhere;
+        }
+
+        .email-body {
+            white-space: pre-line;
+            line-height: 1.55;
+            font-size: 15px;
+        }
+
+        .fake-link {
+            color: #1a0dab;
+            text-decoration: underline;
+            cursor: pointer;
+            overflow-wrap: anywhere;
+        }
+
+        .flags {
+            display: none;
+            margin-top: 24px;
+            background: #fff7ed;
+            border: 1px solid #fdba74;
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-size: 14px;
+        }
+
+        .flags.show {
+            display: block;
+        }
+
+        .flags h3 {
+            color: #c2410c;
+            margin-bottom: 6px;
+            font-size: 16px;
+        }
+
+        .flags ul {
+            margin-left: 18px;
+            line-height: 1.7;
+        }
+
+        /* TOAST + COMPLETE POPUP */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translate(-50%, 20px);
+            background: #222;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border-left: 5px solid purple;
+            max-width: 92%;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s ease;
+            z-index: 20;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .toast.good {
+            border-color: #22c55e;
+        }
+
+        .toast.warn {
+            border-color: #f59e0b;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 30;
+        }
+
+        .overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: #111;
+            border: 2px solid purple;
+            border-radius: 16px;
+            padding: 32px 28px;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        .modal h2 {
+            color: #4ade80;
+            font-size: clamp(24px, 4vw, 32px);
+            margin-bottom: 14px;
+        }
+
+        .modal p {
+            line-height: 1.5;
+            color: #ddd;
+            margin-bottom: 10px;
+        }
+
+        .next-btn {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 16px 34px;
+            background-color: purple;
+            color: white;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .next-btn:hover,
+        .next-btn:focus-visible {
+            background-color: #a020f0;
+            transform: scale(1.05);
+        }
+
+        /* ANIMATION */
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .delay1 {
+            animation-delay: 0.3s;
+        }
+
+        .delay2 {
+            animation-delay: 0.8s;
+        }
+
+        .delay3 {
+            animation-delay: 1.3s;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            .sidebar,
+            .search {
+                display: none;
+            }
+
+            .row .from {
+                width: 110px;
+            }
+
+            .row .snip {
+                display: none;
+            }
+
+            .detail-content {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="level-header reveal delay1">
+        <h1>Level 1</h1>
+        <p>Email spam. Try to delete and Report it.</p>
+    </div>
+
+    <div class="progress reveal delay2">
+        Spam cleaned up: <strong id="count">0</strong> / <span id="total">3</span>
+    </div>
+
+    <div class="inbox reveal delay3">
+
+        <div class="mail-top">
+            <div class="brand">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                TypeOfScam Mail
+            </div>
+            <div class="search" aria-hidden="true">Search mail</div>
+            <div class="account">
+                <span id="account-email"></span>
+                <div class="avatar" id="account-avatar"></div>
+            </div>
+        </div>
+
+        <div class="mail-body">
+            <nav class="sidebar" aria-label="Mail folders">
+                <button class="compose" type="button" tabindex="-1" aria-disabled="true">+ Compose</button>
+                <div class="folder active"><span>Inbox</span><span id="unread-count"></span></div>
+                <div class="folder"><span>Starred</span></div>
+                <div class="folder"><span>Sent</span></div>
+                <div class="folder"><span>Drafts</span></div>
+                <div class="folder"><span>Spam</span></div>
+            </nav>
+
+            <div class="main">
+
+                <!-- INBOX LIST -->
+                <section class="view active" id="list-view">
+                    <div class="list-toolbar">
+                        <span>Inbox</span>
+                        <span id="count-label"></span>
+                    </div>
+                    <div class="rows" id="rows"></div>
+                </section>
+
+                <!-- OPENED EMAIL -->
+                <section class="view" id="detail-view">
+                    <div class="detail-toolbar">
+                        <button class="tool-btn" id="back-btn" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                            Back
+                        </button>
+                        <button class="tool-btn report" id="report-btn" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.73 3H8.27L3 8.27v7.46L8.27 21h7.46L21 15.73V8.27L15.73 3zM12 17.3a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm1-4.3h-2V7h2v6z"/></svg>
+                            <span id="report-label">Report spam</span>
+                        </button>
+                        <button class="tool-btn delete" id="delete-btn" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                            Delete
+                        </button>
+                    </div>
+
+                    <div class="detail-content">
+                        <h2 class="detail-subject" id="d-subject"></h2>
+                        <div class="sender-line">
+                            <div class="sender-avatar" id="d-avatar"></div>
+                            <div>
+                                <div class="sender-name" id="d-name"></div>
+                                <div class="sender-addr" id="d-addr"></div>
+                                <div class="sender-addr" id="d-to"></div>
+                            </div>
+                        </div>
+                        <div class="email-body" id="d-body"></div>
+
+                        <div class="flags" id="flags">
+                            <h3>Reported! Red flags in this email:</h3>
+                            <ul id="flags-list"></ul>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="overlay" id="complete" role="dialog" aria-modal="true" aria-labelledby="complete-title">
+        <div class="modal">
+            <h2 id="complete-title">Inbox cleaned!</h2>
+            <p>You reported and deleted all the spam emails.</p>
+            <p id="complete-score"></p>
+            <p>Remember: never click suspicious links, and never share passwords, bank details or one-time codes by email.</p>
+            <a class="next-btn" id="next-btn" href="../level2/index.html">Continue to Level 2</a>
+        </div>
+    </div>
+
+    <script>
+        // ---------- SETTINGS (change these if you need to) ----------
+        const ACCOUNT = 'TypeOfScam@email.com';
+        const NEXT_LEVEL_URL = '../level2/index.html'; // level2 folder next to the level1 folder
+
+        // ---------- EMAILS ----------
+        // spam: true = a scam email. Use {link} where a fake link should appear.
+        const emails = [
+            {
+                id: 1, from: 'SecureBank Alerts', addr: 'security@securebank-verify.example',
+                subject: 'URGENT: Your account will be suspended in 24 hours',
+                time: '11:05 AM', color: '#1a73e8', spam: true, link: 'http://securebank-verify.example/login',
+                body: 'Dear Customer,\n\nWe detected unusual activity on your account. For your safety, your account will be SUSPENDED within 24 hours unless you verify your identity now.\n\nClick here to verify: {link}\n\nYou will need to enter your username, password and the one-time code we send to your phone.\n\nFailure to respond will result in permanent account closure.\n\nSecureBank Security Team',
+                flags: [
+                    'Generic greeting ("Dear Customer") instead of your real name',
+                    'Threat and deadline (24 hours) to make you panic',
+                    'The link goes to a look-alike website, not your bank\'s real site',
+                    'Asks for your password and one-time code. A real bank never asks for these by email'
+                ]
+            },
+            {
+                id: 2, from: 'Mom', addr: 'mom.family@mail.example',
+                subject: 'Dinner tonight?',
+                time: '10:20 AM', color: '#e8710a', spam: false,
+                body: 'Hi dear,\n\nAre you coming home for dinner tonight? I am making fried rice. Let me know so I cook enough.\n\nLove,\nMom'
+            },
+            {
+                id: 3, from: 'Global Prize Center', addr: 'claims@prize-claim-center.example',
+                subject: '🎉 CONGRATULATIONS!!! You WON $1,000,000',
+                time: '9:48 AM', color: '#0d9488', spam: true,
+                body: 'Dear Lucky Winner,\n\nYour email address was randomly selected in the Global Mega Lottery and you have WON $1,000,000.00 USD!!!\n\nTo claim your prize, reply within 24 HOURS with:\n- Your full name and home address\n- Your bank account number\n- A copy of your ID\n\nA one-time processing fee of $50 is required before the money can be released.\n\nCongratulations again!\nClaims Department',
+                flags: [
+                    'You never entered this lottery, so you cannot win it',
+                    'You must pay a fee first. Real prizes never cost money to claim',
+                    'Asks for your bank account number and ID',
+                    'Time pressure, lots of CAPITAL LETTERS and exclamation marks'
+                ]
+            },
+            {
+                id: 4, from: 'Dimas', addr: 'dimas.k@mail.example',
+                subject: 'Football practice moved to 4 PM',
+                time: '9:12 AM', color: '#7b1fa2', spam: false,
+                body: 'Hey!\n\nFootball practice is moved to 4 PM today because the field is wet in the morning. Bring your water bottle.\n\nSee you there,\nDimas'
+            },
+            {
+                id: 5, from: 'City Library', addr: 'notices@citylibrary.example',
+                subject: 'Your reserved book is ready for pickup',
+                time: '8:30 AM', color: '#188038', spam: false,
+                body: 'Hello,\n\nThe book you reserved, "The Science of Everyday Things", is ready for pickup at the front desk. We will hold it for 7 days.\n\nCity Library'
+            },
+            {
+                id: 6, from: 'ParcelGo Delivery', addr: 'tracking@parcelgo-delivery.example',
+                subject: 'Package on hold - pay $1.99 redelivery fee',
+                time: 'Yesterday', color: '#c5221f', spam: true, link: 'http://parcelgo-delivery.example/pay',
+                body: 'Hello,\n\nWe tried to deliver your package today but nobody was home. Your parcel is on hold at our depot.\n\nPay a small redelivery fee of $1.99 to reschedule:\n{link}\n\nPackages not claimed within 48 hours will be returned to the sender.\n\nParcelGo Delivery',
+                flags: [
+                    'You were not expecting a package, and there is no order or tracking number',
+                    'A tiny fee is a trick to steal your card details',
+                    'The link goes to a look-alike website',
+                    'Deadline (48 hours) to rush you into clicking'
+                ]
+            },
+            {
+                id: 7, from: 'Study Group', addr: 'aisha.studygroup@mail.example',
+                subject: 'Notes for Monday\'s quiz',
+                time: 'Yesterday', color: '#f9ab00', spam: false,
+                body: 'Hi all,\n\nI uploaded my notes for Monday\'s quiz to our shared folder. Chapters 4 and 5 are the trickiest, so let\'s go over them together on Sunday.\n\n- Aisha'
+            },
+            {
+                id: 8, from: 'Mrs. Rina', addr: 'rina@sunriseschool.example',
+                subject: 'Science project reminder',
+                time: 'Dec 8', color: '#3367d6', spam: false,
+                body: 'Hello class,\n\nA reminder that the science project is due this Friday. Please bring your finished poster to class. Message me if you have any questions.\n\nMrs. Rina'
+            },
+            {
+                id: 9, from: 'Sunrise Weekly', addr: 'news@sunriseweekly.example',
+                subject: '3 easy recipes for busy weeknights',
+                time: 'Dec 7', color: '#b80672', spam: false,
+                body: 'This week\'s recipes:\n\n1. Garlic fried rice\n2. Veggie omelette\n3. Banana pancakes\n\nEnjoy cooking!'
+            },
+            {
+                id: 10, from: 'The Creator', addr: 'thecreator@Iamthecreatorlol',
+                time: 'Dec 7', color: '#b80672', spam: false,
+                body: 'Btw report first then delete the mail.\nThanks for playing!'
+            }
+        ];
+
+        emails.forEach(e => { e.read = false; e.reported = false; e.deleted = false; });
+
+        // ---------- HELPERS ----------
+        const $ = id => document.getElementById(id);
+        const TOTAL = emails.filter(e => e.spam).length;
+        let openId = null;
+        let mistakes = 0;
+        let toastTimer;
+
+        function el(tag, className, text) {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text !== undefined) node.textContent = text;
+            return node;
+        }
+
+        function current() {
+            return emails.find(e => e.id === openId);
+        }
+
+        function snippet(e) {
+            return e.body.replace('{link}', '').replace(/\s+/g, ' ').trim().slice(0, 80);
+        }
+
+        function cleanedCount() {
+            return emails.filter(e => e.spam && e.deleted).length;
+        }
+
+        function toast(message, type) {
+            const t = $('toast');
+            t.textContent = message;
+            t.className = 'toast show ' + (type || '');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        // ---------- LIST ----------
+        function renderList() {
+            const rows = $('rows');
+            rows.textContent = '';
+            const visible = emails.filter(e => !e.deleted);
+
+            visible.forEach(e => {
+                const row = el('button', 'row' + (e.read ? '' : ' unread'));
+                row.type = 'button';
+                row.appendChild(el('span', 'from', e.from));
+
+                const subj = el('span', 'subj');
+                if (e.reported) subj.appendChild(el('span', 'tag-reported', 'REPORTED'));
+                subj.appendChild(document.createTextNode(e.subject));
+                subj.appendChild(el('span', 'snip', ' - ' + snippet(e)));
+                row.appendChild(subj);
+
+                row.appendChild(el('span', 'time', e.time));
+                row.addEventListener('click', () => openEmail(e.id));
+                rows.appendChild(row);
+            });
+
+            if (!visible.length) rows.appendChild(el('div', 'empty', 'Your inbox is empty.'));
+
+            $('count-label').textContent = visible.length + ' emails';
+            const unread = visible.filter(e => !e.read).length;
+            $('unread-count').textContent = unread ? unread : '';
+            $('count').textContent = cleanedCount();
+        }
+
+        function showList() {
+            openId = null;
+            $('detail-view').classList.remove('active');
+            $('list-view').classList.add('active');
+            renderList();
+        }
+
+        // ---------- OPENED EMAIL ----------
+        function renderBody(container, e) {
+            container.textContent = '';
+            const parts = e.body.split('{link}');
+            parts.forEach((part, i) => {
+                container.appendChild(document.createTextNode(part));
+                if (i < parts.length - 1) {
+                    const link = el('span', 'fake-link', e.link);
+                    link.addEventListener('click', () => {
+                        toast('Never click links in suspicious emails! (This one is disabled.)', 'warn');
+                    });
+                    container.appendChild(link);
+                }
+            });
+        }
+
+        function showFlags(e) {
+            const box = $('flags');
+            const list = $('flags-list');
+            list.textContent = '';
+            if (e.reported && e.flags) {
+                e.flags.forEach(f => list.appendChild(el('li', '', f)));
+                box.classList.add('show');
+            } else {
+                box.classList.remove('show');
+            }
+        }
+
+        function updateButtons(e) {
+            $('report-btn').disabled = e.reported;
+            $('report-label').textContent = e.reported ? 'Reported' : 'Report spam';
+        }
+
+        function openEmail(id) {
+            openId = id;
+            const e = current();
+            e.read = true;
+
+            $('d-subject').textContent = e.subject;
+            const avatar = $('d-avatar');
+            avatar.textContent = e.from.charAt(0);
+            avatar.style.background = e.color;
+            $('d-name').textContent = e.from;
+            $('d-addr').textContent = '<' + e.addr + '>';
+            $('d-to').textContent = 'to ' + ACCOUNT;
+            renderBody($('d-body'), e);
+            showFlags(e);
+            updateButtons(e);
+
+            $('list-view').classList.remove('active');
+            $('detail-view').classList.add('active');
+            $('detail-view').querySelector('.detail-content').scrollTop = 0;
+        }
+
+        // ---------- ACTIONS ----------
+        function reportCurrent() {
+            const e = current();
+            if (!e || e.reported) return;
+
+            if (!e.spam) {
+                mistakes++;
+                toast('This email is from someone or something you know. It is not spam.', 'warn');
+                return;
+            }
+
+            e.reported = true;
+            showFlags(e);
+            updateButtons(e);
+            toast('Reported as spam. Now delete it!', 'good');
+        }
+
+        function deleteCurrent() {
+            const e = current();
+            if (!e) return;
+
+            if (!e.spam) {
+                mistakes++;
+                toast('Careful! That looks like a real email. Keep it.', 'warn');
+                return;
+            }
+
+            if (!e.reported) {
+                toast('Report it as spam first, then delete it.', 'warn');
+                return;
+            }
+
+            e.deleted = true;
+            showList();
+            toast('Spam deleted', 'good');
+
+            if (cleanedCount() === TOTAL) setTimeout(showComplete, 900);
+        }
+
+        function showComplete() {
+            $('complete-score').textContent = mistakes === 0
+                ? 'Perfect score, no mistakes!'
+                : 'Mistakes along the way: ' + mistakes;
+            $('complete').classList.add('show');
+            $('next-btn').focus();
+        }
+
+        // ---------- START ----------
+        $('account-email').textContent = ACCOUNT;
+        $('account-avatar').textContent = ACCOUNT.charAt(0).toUpperCase();
+        $('total').textContent = TOTAL;
+        $('next-btn').href = NEXT_LEVEL_URL;
+
+        $('back-btn').addEventListener('click', showList);
+        $('report-btn').addEventListener('click', reportCurrent);
+        $('delete-btn').addEventListener('click', deleteCurrent);
+        document.addEventListener('keydown', ev => {
+            if (ev.key === 'Escape' && openId !== null) showList();
+        });
+
+        renderList();
+    </script>
+</body>
+</html>

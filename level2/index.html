@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 2 - Popup Ads</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Gill Sans MT', sans-serif;
+        }
+
+        body {
+            color: white;
+            background: black;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        /* LEVEL HEADER */
+        .level-header {
+            text-align: center;
+            padding: 30px 20px 10px;
+        }
+
+        .level-header h1 {
+            font-size: clamp(28px, 4vw, 44px);
+        }
+
+        .level-header p {
+            margin-top: 8px;
+            font-size: 18px;
+            color: #ccc;
+        }
+
+        .progress {
+            text-align: center;
+            margin: 14px 0 18px;
+            font-size: 16px;
+            letter-spacing: 1px;
+            color: #ccc;
+        }
+
+        .progress strong {
+            color: #ff4d4d;
+            font-size: 22px;
+        }
+
+        /* BROWSER WINDOW (centered) */
+        .browser {
+            width: 94%;
+            max-width: 980px;
+            height: clamp(500px, 74vh, 680px);
+            margin: 0 auto;
+            background: #fff;
+            color: #202124;
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 40px rgba(160, 32, 240, 0.3);
+        }
+
+        .browser-bar {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 14px;
+            background: #e8eaed;
+            border-bottom: 1px solid #d0d3d8;
+        }
+
+        .dots {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #bbb;
+        }
+
+        .dots span:nth-child(1) { background: #ff5f57; }
+        .dots span:nth-child(2) { background: #febc2e; }
+        .dots span:nth-child(3) { background: #28c840; }
+
+        .address {
+            flex: 1;
+            min-width: 0;
+            background: #fff;
+            border-radius: 18px;
+            padding: 7px 16px;
+            font-size: 14px;
+            color: #5f6368;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .viewport {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        /* ---------- THE PIZZA WEBSITE ---------- */
+        .site {
+            height: 100%;
+            overflow-y: auto;
+            background: #fffaf2;
+        }
+
+        .site-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 28px;
+            background: #b91c1c;
+            color: #fff;
+        }
+
+        .site-logo {
+            font-size: 22px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .site-links {
+            display: flex;
+            gap: 20px;
+            font-size: 15px;
+        }
+
+        .site-hero {
+            text-align: center;
+            padding: 38px 24px 28px;
+            background: linear-gradient(180deg, #fde68a, #fffaf2);
+        }
+
+        .site-hero h2 {
+            font-size: clamp(26px, 4vw, 40px);
+            letter-spacing: 1px;
+            color: #7f1d1d;
+        }
+
+        .site-hero p {
+            margin: 10px auto 0;
+            max-width: 560px;
+            color: #57534e;
+            line-height: 1.5;
+        }
+
+        .ranking {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 8px 24px 30px;
+            display: grid;
+            gap: 14px;
+        }
+
+        .rank-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #fff;
+            border: 1px solid #f1e3c8;
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .rank-num {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #b91c1c;
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .rank-emoji {
+            font-size: 34px;
+            flex-shrink: 0;
+        }
+
+        .rank-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .rank-text h3 {
+            font-size: 18px;
+            color: #7f1d1d;
+        }
+
+        .rank-text p {
+            font-size: 14px;
+            color: #57534e;
+            margin-top: 3px;
+            line-height: 1.4;
+        }
+
+        .rank-score {
+            font-weight: bold;
+            font-size: 20px;
+            color: #b45309;
+            flex-shrink: 0;
+        }
+
+        .site-foot {
+            text-align: center;
+            padding: 16px;
+            font-size: 13px;
+            color: #78716c;
+        }
+
+        /* ---------- POPUP LAYER ---------- */
+        .layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .popup {
+            position: absolute;
+            pointer-events: auto;
+            top: var(--t, auto);
+            left: var(--l, auto);
+            right: var(--r, auto);
+            bottom: var(--b, auto);
+            width: var(--w, 320px);
+            background: #fff;
+            color: #202124;
+            border-radius: 10px;
+            border: 1px solid #bbb;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+            animation: popIn 0.35s ease both;
+        }
+
+        .popup.removing {
+            opacity: 0;
+            transform: scale(0.92);
+            transition: 0.2s ease;
+        }
+
+        .popup.shake {
+            animation: shake 0.35s ease;
+        }
+
+        .p-notif  { --t: 10px; --l: 12px; --w: 310px; z-index: 5; animation-delay: 0.2s; }
+        .p-virus  { --t: 16%; --l: 24%; --w: 340px; z-index: 4; animation-delay: 0.5s; }
+        .p-prize  { --t: 24%; --r: 4%; --w: 320px; z-index: 3; animation-delay: 0.8s; }
+        .p-update { --b: 4%; --l: 5%; --w: 320px; z-index: 2; animation-delay: 1.1s; }
+        .p-news   { --b: 5%; --r: 30%; --w: 340px; z-index: 6; animation-delay: 1.4s; }
+
+        .pop-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 10px 8px 14px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #fff;
+        }
+
+        .pop-head.red { background: #c62828; }
+        .pop-head.gold { background: #f59e0b; color: #422006; }
+        .pop-head.grey { background: #5f6368; }
+        .pop-head.blue { background: #1565c0; }
+        .pop-head.green { background: #2e7d32; }
+
+        .pop-body {
+            padding: 14px 16px 16px;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        .pop-body h3 {
+            font-size: 19px;
+            margin-bottom: 6px;
+        }
+
+        .pop-body p + p {
+            margin-top: 8px;
+        }
+
+        .phone {
+            font-weight: bold;
+            color: #c62828;
+            font-size: 16px;
+        }
+
+        /* real close = small and easy to miss, like real life */
+        .x {
+            width: 24px;
+            height: 24px;
+            border: none;
+            background: transparent;
+            color: inherit;
+            opacity: 0.75;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .x:hover,
+        .x:focus-visible {
+            opacity: 1;
+            background: rgba(0, 0, 0, 0.18);
+            outline: none;
+        }
+
+        /* decoy = big, bright, tempting */
+        .big {
+            display: block;
+            width: 100%;
+            margin-top: 12px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .big.red { background: #d32f2f; }
+        .big.gold { background: #f59e0b; color: #422006; }
+        .big.blue { background: #1976d2; }
+        .big.green { background: #2e7d32; }
+
+        .big:hover,
+        .big:focus-visible {
+            filter: brightness(1.1);
+            outline: none;
+        }
+
+        .fake-x {
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 50%;
+            background: #fff;
+            color: #c62828;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .tiny-link {
+            display: block;
+            margin: 10px auto 0;
+            border: none;
+            background: none;
+            color: #888;
+            font-size: 11px;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .tiny-link:hover,
+        .tiny-link:focus-visible {
+            color: #444;
+            outline: none;
+        }
+
+        .perm-row {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-top: 12px;
+        }
+
+        .perm-btn {
+            padding: 8px 16px;
+            border-radius: 18px;
+            border: 1px solid #1a73e8;
+            background: #fff;
+            color: #1a73e8;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .perm-btn.fill {
+            background: #1a73e8;
+            color: #fff;
+        }
+
+        .perm-btn:hover,
+        .perm-btn:focus-visible {
+            filter: brightness(0.95);
+            outline: none;
+        }
+
+        /* ---------- TOAST + COMPLETE POPUP ---------- */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translate(-50%, 20px);
+            background: #222;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border-left: 5px solid purple;
+            max-width: 92%;
+            width: max-content;
+            text-align: center;
+            line-height: 1.4;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s ease;
+            z-index: 20;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .toast.good { border-color: #22c55e; }
+        .toast.warn { border-color: #f59e0b; }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 30;
+        }
+
+        .overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: #111;
+            border: 2px solid purple;
+            border-radius: 16px;
+            padding: 32px 28px;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        .modal h2 {
+            color: #4ade80;
+            font-size: clamp(24px, 4vw, 32px);
+            margin-bottom: 14px;
+        }
+
+        .modal p {
+            line-height: 1.5;
+            color: #ddd;
+            margin-bottom: 10px;
+        }
+
+        .next-btn {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 16px 34px;
+            background-color: purple;
+            color: white;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .next-btn:hover,
+        .next-btn:focus-visible {
+            background-color: #a020f0;
+            transform: scale(1.05);
+        }
+
+        /* ---------- ANIMATION ---------- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .delay1 { animation-delay: 0.3s; }
+        .delay2 { animation-delay: 0.8s; }
+        .delay3 { animation-delay: 1.3s; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-7px); }
+            75% { transform: translateX(7px); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal,
+            .popup,
+            .popup.shake {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+
+            .popup.removing {
+                transition: none;
+            }
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 700px) {
+            .site-links {
+                display: none;
+            }
+
+            .site-nav {
+                padding: 12px 16px;
+            }
+
+            .rank-card {
+                gap: 10px;
+                padding: 12px;
+            }
+
+            .rank-emoji {
+                display: none;
+            }
+
+            /* popups become a staggered stack of cards */
+            .layer .popup {
+                left: 7%;
+                right: auto;
+                bottom: auto;
+                width: 86%;
+                top: var(--mt);
+            }
+
+            .p-notif  { --mt: 2%; }
+            .p-virus  { --mt: 10%; }
+            .p-prize  { --mt: 18%; }
+            .p-update { --mt: 26%; }
+            .p-news   { --mt: 34%; }
+
+            /* later cards sit on top, so every header (and its x) stays visible */
+            .layer .p-notif  { z-index: 1; }
+            .layer .p-virus  { z-index: 2; }
+            .layer .p-prize  { z-index: 3; }
+            .layer .p-update { z-index: 4; }
+            .layer .p-news   { z-index: 5; }
+
+            .pop-body {
+                padding: 10px 14px 12px;
+                font-size: 13px;
+            }
+
+            .pop-body h3 {
+                font-size: 17px;
+            }
+
+            .big {
+                margin-top: 8px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="level-header reveal delay1">
+        <h1>Level 2</h1>
+        <p>Popup ads. Remove all 5 popups, but watch out for tricks.</p>
+    </div>
+
+    <div class="progress reveal delay2">
+        Popups removed: <strong id="count">0</strong> / <span id="total">5</span>
+    </div>
+
+    <div class="browser reveal delay3">
+
+        <div class="browser-bar">
+            <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="address">best-pizza-2026.example</div>
+        </div>
+
+        <div class="viewport">
+
+            <!-- THE WEBSITE -->
+            <div class="site">
+                <div class="site-nav">
+                    <div class="site-logo">🍕 Best Pizza 2026</div>
+                    <div class="site-links"><span>Home</span><span>Rankings</span><span>Reviews</span><span>About</span></div>
+                </div>
+
+                <div class="site-hero">
+                    <h2>The Best Pizza of 2026</h2>
+                    <p>Our editors tasted dozens of pizzas this year. Here are the five styles that stole the show.</p>
+                </div>
+
+                <div class="ranking">
+                    <div class="rank-card">
+                        <div class="rank-num">1</div>
+                        <div class="rank-emoji" aria-hidden="true">🍕</div>
+                        <div class="rank-text"><h3>Neapolitan Margherita</h3><p>Soft, blistered crust with tomato, fresh mozzarella and basil.</p></div>
+                        <div class="rank-score">9.6</div>
+                    </div>
+                    <div class="rank-card">
+                        <div class="rank-num">2</div>
+                        <div class="rank-emoji" aria-hidden="true">🗽</div>
+                        <div class="rank-text"><h3>New York Slice</h3><p>Big, foldable and perfectly crisp at the edge.</p></div>
+                        <div class="rank-score">9.3</div>
+                    </div>
+                    <div class="rank-card">
+                        <div class="rank-num">3</div>
+                        <div class="rank-emoji" aria-hidden="true">🧀</div>
+                        <div class="rank-text"><h3>Detroit-Style</h3><p>Thick, airy crust with caramelized cheese all around the edges.</p></div>
+                        <div class="rank-score">9.1</div>
+                    </div>
+                    <div class="rank-card">
+                        <div class="rank-num">4</div>
+                        <div class="rank-emoji" aria-hidden="true">🇮🇹</div>
+                        <div class="rank-text"><h3>Roman al Taglio</h3><p>Rectangular, light and crunchy, sold by the slice.</p></div>
+                        <div class="rank-score">8.9</div>
+                    </div>
+                    <div class="rank-card">
+                        <div class="rank-num">5</div>
+                        <div class="rank-emoji" aria-hidden="true">🍅</div>
+                        <div class="rank-text"><h3>Sicilian</h3><p>Thick and fluffy with a rich, saucy top.</p></div>
+                        <div class="rank-score">8.7</div>
+                    </div>
+                </div>
+
+                <div class="site-foot">© 2026 Best Pizza 2026. Made up for a game, not a real website.</div>
+            </div>
+
+            <!-- THE 5 POPUPS -->
+            <div class="layer" id="layer">
+
+                <!-- 1. Notification permission: Block or X is correct, Allow is the trap -->
+                <div class="popup p-notif" role="dialog" aria-label="Notification permission popup">
+                    <div class="pop-head grey">
+                        <span>best-pizza-2026.example wants to</span>
+                        <button class="x" type="button" data-action="close" aria-label="Close popup">×</button>
+                    </div>
+                    <div class="pop-body">
+                        <p>🔔 Show notifications</p>
+                        <div class="perm-row">
+                            <button class="perm-btn" type="button" data-action="close">Block</button>
+                            <button class="perm-btn fill" type="button" data-action="decoy"
+                                data-msg="Allowing notifications lets a site send you spam ads, even when you are on other websites. Choose Block.">Allow</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Fake virus alert: the big button is the trap -->
+                <div class="popup p-virus" role="dialog" aria-label="Virus warning popup">
+                    <div class="pop-head red">
+                        <span>⚠ Security Alert</span>
+                        <button class="x" type="button" data-action="close" aria-label="Close popup">×</button>
+                    </div>
+                    <div class="pop-body">
+                        <h3>3 VIRUSES FOUND!</h3>
+                        <p>Your device is infected and your photos and passwords are at risk.</p>
+                        <p class="phone">Call support: 1-800-555-0100</p>
+                        <button class="big red" type="button" data-action="decoy"
+                            data-msg="A website cannot scan your device. Fake virus alerts push you to call scammers or install malware. Close it with the small ×.">Clean my device now</button>
+                    </div>
+                </div>
+
+                <!-- 3. Prize popup: the bright X is FAKE, the real close is the tiny text -->
+                <div class="popup p-prize" role="dialog" aria-label="Prize popup">
+                    <div class="pop-head gold">
+                        <span>🎉 WINNER!</span>
+                        <button class="fake-x" type="button" data-action="decoy"
+                            data-msg="That was a fake close button! Scam popups hide the real close in tiny text.">✕</button>
+                    </div>
+                    <div class="pop-body">
+                        <h3>You are visitor #1,000,000!</h3>
+                        <p>Claim your FREE $100 pizza gift card. Only 2 left today!</p>
+                        <button class="big gold" type="button" data-action="decoy"
+                            data-msg="You can't win a contest you never entered. This is a trick to collect your personal details.">CLAIM MY PRIZE</button>
+                        <button class="tiny-link" type="button" data-action="close">No thanks</button>
+                    </div>
+                </div>
+
+                <!-- 4. Fake update: the download button is the trap -->
+                <div class="popup p-update" role="dialog" aria-label="Browser update popup">
+                    <div class="pop-head blue">
+                        <span>⬇ Update Required</span>
+                        <button class="x" type="button" data-action="close" aria-label="Close popup">×</button>
+                    </div>
+                    <div class="pop-body">
+                        <h3>Your browser is out of date</h3>
+                        <p>Download the update to keep viewing this page.</p>
+                        <button class="big blue" type="button" data-action="decoy"
+                            data-msg="Fake update prompts install malware. Only update your browser from its own settings menu.">Download update.exe</button>
+                    </div>
+                </div>
+
+                <!-- 5. Coupon popup: the unlock button is the trap -->
+                <div class="popup p-news" role="dialog" aria-label="Discount coupon popup">
+                    <div class="pop-head green">
+                        <span>Wait! Don't leave</span>
+                        <button class="x" type="button" data-action="close" aria-label="Close popup">×</button>
+                    </div>
+                    <div class="pop-body">
+                        <h3>Get 50% OFF your first pizza</h3>
+                        <p>Enter your email and card number to unlock your coupon.</p>
+                        <button class="big green" type="button" data-action="decoy"
+                            data-msg="Never give card details to get a coupon. Real discounts don't need your card number.">Unlock my 50% coupon</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="overlay" id="complete" role="dialog" aria-modal="true" aria-labelledby="complete-title">
+        <div class="modal">
+            <h2 id="complete-title">Popups cleared!</h2>
+            <p>You removed all 5 popups and enjoyed the pizza page in peace.</p>
+            <p id="complete-score"></p>
+            <p>Remember: close popups with the real ×, never call numbers in alerts, and never download "updates" from a website.</p>
+            <a class="next-btn" id="next-btn" href="../level3/index.html">Continue to Level 3</a>
+        </div>
+    </div>
+
+    <script>
+        // ---------- SETTINGS ----------
+        const NEXT_LEVEL_URL = '../level3/index.html'; // level3 folder next to the level2 folder
+
+        // ---------- HELPERS ----------
+        const $ = id => document.getElementById(id);
+        const TOTAL = document.querySelectorAll('.popup').length;
+        let mistakes = 0;
+        let toastTimer;
+
+        function toast(message, type) {
+            const t = $('toast');
+            t.textContent = message;
+            t.className = 'toast show ' + (type || '');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 3800);
+        }
+
+        function removedCount() {
+            return TOTAL - document.querySelectorAll('.popup').length;
+        }
+
+        function showComplete() {
+            $('complete-score').textContent = mistakes === 0
+                ? 'Perfect score, no mistakes!'
+                : 'Tempting buttons you clicked: ' + mistakes;
+            $('complete').classList.add('show');
+            $('next-btn').focus();
+        }
+
+        function closePopup(popup) {
+            if (popup.classList.contains('removing')) return;
+            popup.classList.add('removing');
+
+            // let the fade-out finish, then remove it and update the counter
+            setTimeout(() => {
+                popup.remove();
+                $('count').textContent = removedCount();
+                if (removedCount() === TOTAL) {
+                    toast('All popups removed!', 'good');
+                    setTimeout(showComplete, 900);
+                } else {
+                    toast('Popup removed', 'good');
+                }
+            }, 220);
+        }
+
+        function decoyClicked(popup, button) {
+            mistakes++;
+            toast(button.dataset.msg, 'warn');
+            popup.classList.remove('shake');
+            void popup.offsetWidth; // restart the shake animation
+            popup.classList.add('shake');
+        }
+
+        // ---------- START ----------
+        $('total').textContent = TOTAL;
+        $('next-btn').href = NEXT_LEVEL_URL;
+
+        $('layer').addEventListener('click', ev => {
+            const button = ev.target.closest('[data-action]');
+            if (!button) return;
+            const popup = button.closest('.popup');
+            if (!popup || popup.classList.contains('removing')) return;
+
+            if (button.dataset.action === 'close') closePopup(popup);
+            else decoyClicked(popup, button);
+        });
+    </script>
+</body>
+</html>
